@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Blue Lock OC Skill Sheet</title>
+<meta name="claude:search" content="A Blue Lock style character skill parameter sheet maker. Type a name, edit every stat number, and upload a face icon and full-body art. Black and white manga layout with kick, GK, physical, mental, technique stats and a hexagon radar chart with rank grades.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Anton&family=Noto+Sans+JP:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9e9e9;--ink:#111;--paper:#fff;--grey:#9a9a9a;--ui:#222;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1b1b;--ui:#eee}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ui);font-family:"Trebuchet MS",Arial,sans-serif}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:12px;font-size:14px}
+.bar label{display:flex;gap:6px;align-items:center}
+.bar input[type=text]{padding:6px;border:1px solid #888;border-radius:6px;width:150px}
+.bar button,.up{background:#111;color:#fff;border:0;padding:8px 12px;border-radius:6px;cursor:pointer;font-size:13px}
+.wrap{overflow:hidden;padding:0 10px 30px}
+.bar select,.bar input[type=color]{padding:4px;border-radius:6px;border:1px solid #888}
+.sheet{--acc:#111;--paper:#fff;transform-origin:0 0;width:1500px;display:grid;grid-template-columns:1fr 1fr;background:var(--paper);color:var(--ink);font-family:"Patrick Hand","Arial Narrow",Arial,sans-serif;box-shadow:0 4px 20px #0005}
+.page{padding:30px 34px;position:relative;min-height:1100px}
+.left{border-right:2px solid #ccc}
+.sec{display:flex;align-items:flex-end;gap:12px;margin:18px 0 6px}
+.sec h2{margin:0;font:italic 400 44px Anton,Impact,sans-serif;letter-spacing:1px;position:relative}
+.sec h2 small{position:absolute;top:-18px;left:0;right:0;text-align:center;white-space:nowrap;font:700 12px "Noto Sans JP",Arial;letter-spacing:10px;font-style:normal}
+.sec i{flex:1;border-bottom:3px solid var(--acc);margin-bottom:8px}
+.sec.r{flex-direction:row-reverse}
+.grid{display:grid;border-top:1px solid #bbb}
+.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.st{display:flex;justify-content:space-between;align-items:center;padding:7px 14px;border-bottom:1px solid #bbb;border-right:1px solid #bbb;font-size:17px;text-transform:uppercase;min-height:34px;letter-spacing:.3px}
+.st:nth-child(3n){border-right:0}.g2 .st:nth-child(3n){border-right:1px solid #bbb}.g2 .st:nth-child(2n){border-right:0}
+.st input{width:54px;font:400 31px "Patrick Hand",Arial Narrow,Arial;-webkit-text-stroke:.7px #111;border:0;background:transparent;text-align:right;color:#111;-moz-appearance:textfield}
+.st input::-webkit-outer-spin-button,.st input::-webkit-inner-spin-button{-webkit-appearance:none}
+.st input:hover,.st input:focus{background:#eee;outline:0}
+.ghost{font:400 56px Anton,Impact,sans-serif;color:#d6d6d6;letter-spacing:3px;position:absolute;top:8px;left:290px;text-transform:uppercase;white-space:nowrap;overflow:hidden;max-width:380px}
+.ttl{text-align:right;margin-bottom:10px}
+.ttl b{display:block;font:900 46px "Noto Sans JP",Arial;letter-spacing:-1px}
+.ttl span{font:700 14px Arial;letter-spacing:1px}
+.hero{display:flex;gap:6px;align-items:flex-start}
+.art{width:330px;height:560px;flex:none;position:relative;background:#f3f3f3;border:1px dashed #aaa;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;font-size:13px;text-align:center;color:#777}
+.art img{width:100%;height:100%;object-fit:contain}
+.tag{width:70px;flex:none;background:var(--acc);color:#fff;border:3px solid var(--acc);outline:2px solid var(--paper);font:900 44px "Yu Gothic","MS Gothic",sans-serif;text-align:center;padding:12px 0;min-height:200px;line-height:1.1;margin-top:30px}.tag span{display:block}
+
+.vname{position:relative;width:20px;height:340px;flex:none;margin-top:20px}.vname span{position:absolute;left:20px;top:0;transform-origin:0 0;transform:rotate(90deg);white-space:nowrap;font:700 15px Arial;letter-spacing:1px;text-transform:uppercase}
+.cols{display:flex;gap:12px}
+.cols>div{flex:1}
+.right-top{display:flex;gap:6px}
+.right-top .info{flex:1}
+.bottom{display:flex;gap:10px;align-items:center;margin-top:20px}
+.card{width:150px;flex:none;border:2px solid #111;padding:6px;text-align:center}
+.card .icon{width:100%;aspect-ratio:1;background:#eee;border:1px dashed #999;cursor:pointer;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:12px;color:#777}
+.card .icon img{width:100%;height:100%;object-fit:cover}
+.card .no{font:700 13px Arial;letter-spacing:2px;margin:4px 0 0}.card .no input{width:40px;font:inherit;letter-spacing:2px;border:0;background:transparent;color:#111;padding:0}.card .nm{font:400 28px Anton,Impact,sans-serif;border:0;width:100%;text-align:center;text-transform:uppercase;background:transparent}
+.tot{border:1px solid #111;margin-top:6px;padding:4px;font:700 11px Arial}
+.tot input{width:80px;font:400 44px "Patrick Hand",Arial;border:0;text-align:center;background:transparent}
+.tot .gr{font:400 72px Anton,Impact,sans-serif;line-height:.9}
+.legend{font:400 17px "Patrick Hand",Arial;margin-top:8px;text-align:left;padding-left:8px;line-height:1.3}
+.legend .on{background:var(--acc);color:#fff}
+.radarbox{flex:1;position:relative}
+.radarbox svg{width:100%;display:block}
+.rin{position:absolute;width:32px;font:400 14px "Patrick Hand",Arial;text-align:center;border:1px solid #888;border-radius:4px;background:#fff;color:#111}
+.note{font-size:13px;margin-top:10px}
+@media print{.bar{display:none}body{background:#fff}.wrap{overflow:visible}}
+</style>
+</head>
+<body>
+<div class="bar">
+<label>Name <input type="text" id="name" value="Your Name"></label>
+<label>Kanji tag <input type="text" id="kanji" value="名前" maxlength="4" style="width:80px"></label>
+<label>Number <input type="text" id="num" value="11" maxlength="2" style="width:50px"></label>
+<button class="up" onclick="document.getElementById('f1').click()">Upload icon</button>
+<button class="up" onclick="document.getElementById('f2').click()">Upload character art</button>
+<button class="up" onclick="randomize()">Randomize stats</button>
+<label>Theme <select id="theme"></select></label>
+<label>Accent <input type="color" id="acc" value="#111111"></label>
+<label>Paper <select id="paper"><option value="#ffffff">White</option><option value="#f4ecd8">Cream</option><option value="#e3ebf6">Ice</option></select></label>
+<label><input type="checkbox" id="auto" checked> Auto radar &amp; total</label>
+<button class="up" id="png">Download PNG</button>
+<button class="up" onclick="resetAll()">Reset</button>
+<input type="file" id="f1" accept="image/*" hidden><input type="file" id="f2" accept="image/*" hidden>
+</div>
+<div class="wrap" id="wrap"><div class="sheet" id="sheet">
+<div class="page left">
+<div class="ghost" id="ghost"></div>
+<div style="height:30px"></div>
+<div id="kick"></div><div id="gk"></div>
+<div class="bottom">
+<div>
+<div class="card"><div class="icon" id="icon" onclick="f1.click()">Click to upload</div>
+<div class="no">No. <input id="cardnum" maxlength="3"></div><input class="nm" id="cardname"><div class="tot">総合評価<br>TOTAL<br><input type="number" id="total" min="0" max="100" value="76"><div class="gr" id="totgr">B</div></div></div>
+<div class="legend" id="legend"></div></div>
+<div class="radarbox" id="radarbox"></div>
+</div>
+<div class="note">※ The Comprehensive Evaluation is not based on average, but on the value evaluation as a player in Blue Lock. (Edit every number on this sheet.)</div>
+</div>
+<div class="page">
+<div class="ttl"><b>スキル パラメーター覧</b><span>SKILL PARAMETER SUMMARY</span></div>
+<div class="right-top">
+<div class="vname" id="vname"></div>
+<div class="tag" id="tag"></div>
+<div class="art" id="art" onclick="f2.click()">Click to upload<br>character art</div>
+<div class="info" id="info"></div>
+</div>
+<div id="mental"></div><div id="tech"></div>
+</div>
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);const f1=$('f1'),f2=$('f2');
+const D={
+kick:{t:'KICK',j:'キック',c:3,s:[['Kicking Power',74],['Shooting Accuracy',79],['Short Pass',75],['Long Pass',63],['Volley',88],['Long Shot',69],['Free Kick',61],['Curve',70],['Centering',66],['Penalty Kick',73],['Opposite Leg Precision',71]]},
+gk:{t:'GK',j:'キーパー',c:3,s:[['Save',11],['Catching',7],['GK Reaction Speed',13],['Blocking',8],['GK Positioning',10],['Coaching',15]]},
+phys:{t:'PHYSICAL',j:'フィジカル',c:2,r:1,s:[['Stamina',82],['Acceleration',74],['Top Speed',75],['Jump',75],['Agility',77],['Kinetic Vision',94],['Reaction Speed',83],['Power',72],['Balance',72]]},
+mental:{t:'MENTAL',j:'メンタル',c:2,r:1,s:[['Composure',85],['Assertiveness',91],['Condition Stability',80],['Attack Awareness',88],['Defense Awareness',70],['Coordination',79],['Tactical Comprehension',92]]},
+tech:{t:'TECHNIQUE',j:'テクニック',c:3,r:1,s:[['Trapping',74],['Ball Control',65],['Heading',71],['Dribbling',64],['Tackling',67],['Sliding Tackle',72],['Direct Play',88],['Positioning',81],['Play Field of Vision',94],['Feint',60]]}
+};
+function block(k,el){const d=D[k];$(el).innerHTML=`<div class="sec${d.r?' r':''}"><h2><small>${d.j}</small>${d.t}</h2><i></i></div><div class="grid g${d.c}">`+d.s.map(([n,v])=>`<div class="st"><span>${n}</span><input type="number" min="0" max="100" value="${v}"></div>`).join('')+'</div>';}
+block('kick','kick');block('gk','gk');block('mental','mental');block('tech','tech');
+$('info').innerHTML='<div id="phys"></div>';block('phys','phys');
+const JA=['速さ','守備力','パス','ドリブル','シュート','攻撃力'];
+const AX=['Speed','Defense','Pass','Dribble','Shoot','Offense'],AV=[75,65,69,65,77,87];
+const grade=v=>v>=90?'S':v>=80?'A':v>=70?'B':v>=60?'C':v>=50?'D':v>=40?'E':v>=30?'F':'G';
+$('legend').innerHTML='<div style="font-size:12px;margin-bottom:2px">ランクの数値内訳</div>'+[['S','90～100'],['A','80～89'],['B','70～79'],['C','60～69'],['D','50～59'],['E','40～49'],['F','30～39'],['G','0～29']].map(x=>`<div data-g="${x[0]}">&nbsp;${x[0]}&nbsp; ${x[1]}</div>`).join('');
+const R=330,cx=R/2+90,cy=R/2+60,W=2*cx;
+$('radarbox').innerHTML=`<svg id="rs" viewBox="0 0 ${W} ${W}"></svg>`+AX.map((a,i)=>{const an=(i*60-90)*Math.PI/180,x=cx+Math.cos(an)*(R/2+38)+(i==4||i==5?-40:40),y=cy+Math.sin(an)*(R/2+34)+32;return`<input class="rin" id="ri${i}" type="number" min="0" max="100" value="${AV[i]}" style="left:${x/W*100}%;top:${y/W*100}%;transform:translate(-50%,-50%)">`}).join('');
+function pt(i,v){const an=(i*60-90)*Math.PI/180,r=v/100*(R/2-40);return[cx+Math.cos(an)*r,cy+Math.sin(an)*r]}
+function radarOld(){const vs=AX.map((_,i)=>Math.min(100,Math.max(0,+$('ri'+i).value||0)));
+const hex=v=>vs.map((_,i)=>pt(i,v).join(',')).join(' ');
+let s=`<circle cx="${cx}" cy="${cy}" r="${R/2+6}" fill="#fff" stroke="#111" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="${R/2-22}" fill="#eee" stroke="#111"/><polygon points="${hex(100)}" fill="#bbb" stroke="#111" stroke-width="2"/>`;
+AX.forEach((_,i)=>{const p=pt(i,100);s+=`<line x1="${cx}" y1="${cy}" x2="${p[0]}" y2="${p[1]}" stroke="#555"/>`});
+s+=`<polygon points="${vs.map((v,i)=>pt(i,v).join(',')).join(' ')}" fill="#fff" stroke="#111" stroke-width="2.5"/>`;
+AX.forEach((a,i)=>{const an=(i*60-90)*Math.PI/180,x=cx+Math.cos(an)*(R/2+38),y=cy+Math.sin(an)*(R/2+34);
+s+=`<text x="${x}" y="${y-8}" text-anchor="middle" font-family="Impact,Arial Black" font-size="24" fill="#111">${a.toUpperCase()}</text><circle cx="${x}" cy="${y+18}" r="19" fill="#fff" stroke="#111" stroke-width="3"/><text x="${x}" y="${y+27}" text-anchor="middle" font-family="Arial Black" font-size="26" fill="#111">${grade(vs[i])}</text>`});
+$('rs').innerHTML=s;}
+function sync(){const n=$('name').value||'Name',k=$('kanji').value,u=$('num').value;
+$('ghost').textContent=n;$('vname').innerHTML='<span></span>';$('vname').firstChild.textContent=n;$('cardname').value=n.split(' ').pop();if(document.activeElement!==$('cardnum'))$('cardnum').value=u;$('tag').innerHTML=[...k].map(()=>'<span></span>').join('');[...$('tag').children].forEach((e,i)=>e.textContent=[...k][i]);
+const t=+$('total').value||0;$('totgr').textContent=grade(t);
+document.querySelectorAll('#legend div').forEach(d=>d.classList.toggle('on',d.dataset.g==grade(t)));}
+['name','kanji','num'].forEach(i=>$(i).addEventListener('input',sync));
+$('cardname').addEventListener('input',e=>{});
+
+$('total').addEventListener('input',sync);
+AX.forEach((_,i)=>$('ri'+i).addEventListener('input',radar));
+function load(file,cb){if(!file)return;const r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(file)}
+function setIcon(u){const m=new Image();m.src=u;$('icon').replaceChildren(m);$('icon').dataset.src=u;save()}
+f1.onchange=()=>load(f1.files[0],setIcon);
+function setArt(u){const a=$('art'),m=new Image();m.src=u;a.replaceChildren(m);a.dataset.src=u;a.style.border='0';a.style.background='transparent';save()}
+f2.onchange=()=>load(f2.files[0],setArt);
+function randomize(){document.querySelectorAll('.st input').forEach(i=>i.value=30+Math.floor(Math.random()*65));AX.forEach((_,i)=>$('ri'+i).value=40+Math.floor(Math.random()*55));$('total').value=50+Math.floor(Math.random()*40);radar();sync()}
+const THEMES={Mono:'#111111','Blue Lock':'#1f5fbf',Crimson:'#c1121f',Gold:'#c98a00',Neon:'#12a150',Violet:'#6d28d9',Pink:'#d6336c'};
+const sh=$('sheet');
+$('theme').innerHTML=Object.keys(THEMES).map(k=>`<option>${k}</option>`).join('');
+function setAcc(c){sh.style.setProperty('--acc',c);$('acc').value=c;radar()}
+$('theme').onchange=()=>setAcc(THEMES[$('theme').value]);
+$('acc').oninput=()=>setAcc($('acc').value);
+$('paper').onchange=()=>sh.style.setProperty('--paper',$('paper').value);
+$('auto').onchange=radar;
+const S=()=>{const m={};document.querySelectorAll('.st').forEach(e=>m[e.firstChild.textContent.toLowerCase()]=+e.querySelector('input').value||0);return m};
+const MAP=[['top speed','acceleration','agility'],['tackling','sliding tackle','defense awareness','positioning'],['short pass','long pass','centering','play field of vision'],['dribbling','ball control','feint','agility'],['shooting accuracy','long shot','volley','kicking power','penalty kick'],['attack awareness','direct play','assertiveness','kinetic vision']];
+function auto(){if($('auto').checked){const m=S();MAP.forEach((k,i)=>$('ri'+i).value=Math.round(k.reduce((a,x)=>a+(m[x]||0),0)/k.length))}$('total').readOnly=true;$('total').value=Math.round(AX.reduce((a,_,i)=>a+(+$('ri'+i).value||0),0)/6)}
+function radar(){auto();const acc=$('acc').value,vs=AX.map((_,i)=>Math.min(100,Math.max(0,+$('ri'+i).value||0)));
+const P=(i,v)=>{const an=(i*60-90)*Math.PI/180,r=v/100*(R/2-14);return[cx+Math.cos(an)*r,cy+Math.sin(an)*r]};
+const poly=f=>vs.map((_,i)=>P(i,f(i)).join(',')).join(' ');
+let s=`<circle cx="${cx}" cy="${cy}" r="${R/2+6}" fill="#fff" stroke="#111" stroke-width="3"/>`;
+[100,75,50,25].forEach(l=>s+=`<polygon points="${poly(()=>l)}" fill="${l==100?'#e2e2e2':'none'}" stroke="#777"/>`);
+AX.forEach((_,i)=>{const p=P(i,100);s+=`<line x1="${cx}" y1="${cy}" x2="${p[0]}" y2="${p[1]}" stroke="#777"/>`});
+s+=`<polygon points="${poly(i=>vs[i])}" fill="${acc}" fill-opacity=".65" stroke="${acc}" stroke-width="4" stroke-linejoin="round"/>`;
+vs.forEach((v,i)=>{const p=P(i,v);s+=`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#fff" stroke="${acc}" stroke-width="3"/>`});
+AX.forEach((a,i)=>{const an=(i*60-90)*Math.PI/180,x=cx+Math.cos(an)*(R/2+38),y=cy+Math.sin(an)*(R/2+34);
+s+=`<text x="${x}" y="${y-8}" text-anchor="middle" font-family="Impact,Arial Black" font-size="24" fill="#111">${a.toUpperCase()}</text><text x="${x}" y="${y+6}" text-anchor="middle" font-family="Noto Sans JP,sans-serif" font-size="13" font-weight="700" fill="#111">${JA[i]}</text><circle cx="${x}" cy="${y+32}" r="19" fill="#fff" stroke="${acc}" stroke-width="3"/><text x="${x}" y="${y+41}" text-anchor="middle" font-family="Arial Black" font-size="26" fill="#111">${grade(vs[i])}</text>`});
+$('rs').innerHTML=s;sync();}
+sh.addEventListener('input',e=>{if(e.target.closest('.st'))radar()});
+function fit(){const w=$('wrap').clientWidth-20,k=Math.min(1,w/1500);sh.style.transform=`scale(${k})`;sh.style.marginLeft=Math.max(0,(w-1500*k)/2)+'px';$('wrap').style.height=(sh.offsetHeight*k+30)+'px'}
+addEventListener('resize',fit);
+const FL=()=>[...document.querySelectorAll('input:not([type=file]):not([type=color]):not([type=checkbox])')];
+let st;function save(){clearTimeout(st);st=setTimeout(()=>{try{localStorage.setItem('blOC',JSON.stringify({v:FL().map(e=>e.value),icon:$('icon').dataset.src||'',art:$('art').dataset.src||'',acc:$('acc').value,paper:$('paper').value,auto:$('auto').checked}))}catch(e){}},400)}
+document.addEventListener('input',save);document.addEventListener('change',save);
+function resetAll(){try{localStorage.removeItem('blOC')}catch(e){}location.reload()}
+function restore(){try{const d=JSON.parse(localStorage.getItem('blOC')||'null');if(!d)return;const f=FL();if(d.v&&d.v.length==f.length)f.forEach((e,i)=>e.value=d.v[i]);if(d.icon)setIcon(d.icon);if(d.art)setArt(d.art);if(d.paper){$('paper').value=d.paper;sh.style.setProperty('--paper',d.paper)}$('auto').checked=d.auto!==false;if(d.acc)sh.style.setProperty('--acc',d.acc),$('acc').value=d.acc}catch(e){}}
+$('png').onclick=async()=>{const b=$('png'),old=b.textContent;b.textContent='Rendering…';b.disabled=true;
+try{sh.style.transform='none';sh.style.marginLeft='0';
+const c=await html2canvas(sh,{scale:2,backgroundColor:null,useCORS:true,windowWidth:1600});
+const blob=await new Promise(r=>c.toBlob(r,'image/png'));const fn=(($('name').value||'oc').replace(/[^\w-]+/g,'_'))+'-skill-sheet.png';
+let dl=null;try{dl=window.claude?await window.claude.use('downloads'):null}catch(e){}
+if(dl){await dl.save({filename:fn,data:blob})}
+else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();a.remove()}
+}catch(e){if(!(e&&e.code==='declined'))alert('Could not export PNG. Try Print / screenshot instead.')}
+finally{b.textContent=old;b.disabled=false;fit()}};
+document.addEventListener('input',e=>{if(e.target.classList.contains('rin'))$('auto').checked=false},true);
+$('cardnum').addEventListener('input',()=>{$('num').value=$('cardnum').value});
+restore();radar();fit();
+</script>
+</body>
+</html>
